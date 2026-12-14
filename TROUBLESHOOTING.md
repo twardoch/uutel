@@ -18,7 +18,7 @@ This guide helps you diagnose and resolve common issues when using UUTEL (Univer
 - [Common Error Messages](#common-error-messages)
 - [Getting Help](#getting-help)
 
----
+______________________________________________________________________
 
 ## Quick Diagnostic Steps
 
@@ -31,6 +31,7 @@ python -c "import uutel; print(uutel.__version__)"
 **Expected Output:** Version number (e.g., `1.0.5`)
 
 **If it fails:**
+
 - Install UUTEL: `pip install uutel` or `uv add uutel`
 - Check Python version: `python --version` (requires 3.10+)
 
@@ -47,6 +48,7 @@ print(f"Models: {len(codex.supported_models)}")
 ```
 
 **Expected Output:**
+
 ```
 Provider: codex
 Models: 6
@@ -71,7 +73,7 @@ response = litellm.completion(
 print("✅ Integration working!")
 ```
 
----
+______________________________________________________________________
 
 ## Installation Issues
 
@@ -84,18 +86,21 @@ ImportError: No module named 'uutel'
 **Solutions:**
 
 1. **Install UUTEL:**
+
    ```bash
    pip install uutel
    # or with uv
    uv add uutel
    ```
 
-2. **Check Python environment:**
+1. **Check Python environment:**
+
    ```bash
    python -m pip list | grep uutel
    ```
 
-3. **Install with specific provider:**
+1. **Install with specific provider:**
+
    ```bash
    pip install uutel[codex]
    pip install uutel[providers]  # All providers
@@ -110,17 +115,20 @@ ERROR: pip's dependency resolver does not currently have a complete picture
 **Solutions:**
 
 1. **Use uv (recommended):**
+
    ```bash
    uv add uutel
    ```
 
-2. **Update pip and try again:**
+1. **Update pip and try again:**
+
    ```bash
    pip install --upgrade pip
    pip install uutel
    ```
 
-3. **Use virtual environment:**
+1. **Use virtual environment:**
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # Linux/Mac
@@ -135,10 +143,11 @@ Requires-Python: >=3.10
 ```
 
 **Solution:**
+
 - Upgrade Python to 3.10 or later
 - Use pyenv or conda to manage Python versions
 
----
+______________________________________________________________________
 
 ## Provider Registration Problems
 
@@ -149,12 +158,14 @@ litellm.exceptions.BadRequestError: LLM Provider NOT provided
 ```
 
 **Check Registration:**
+
 ```python
 import litellm
 print(litellm.custom_provider_map)
 ```
 
 **Correct Registration:**
+
 ```python
 from uutel.providers.codex.custom_llm import CodexCustomLLM
 
@@ -172,6 +183,7 @@ response = litellm.completion(
 ### Problem: Multiple Provider Conflicts
 
 **Solution:**
+
 ```python
 # Clear existing registrations
 litellm.custom_provider_map = []
@@ -189,13 +201,16 @@ litellm.custom_provider_map = [
 ```
 
 **Solutions:**
+
 1. **Use alphanumeric names only:**
+
    ```python
    {"provider": "uutel", "custom_handler": handler}  # Good
    {"provider": "my-provider", "custom_handler": handler}  # May fail
    ```
 
-2. **Use custom model names:**
+1. **Use custom model names:**
+
    ```python
    # Instead of real model names
    model="uutel/custom-model"  # Good
@@ -203,7 +218,7 @@ litellm.custom_provider_map = [
    model="uutel/gpt-4"  # May trigger validation errors
    ```
 
----
+______________________________________________________________________
 
 ## Authentication Failures
 
@@ -214,6 +229,7 @@ AuthenticationError: Invalid API key
 ```
 
 **Check Environment Variables:**
+
 ```bash
 echo $CODEX_API_KEY
 echo $OPENAI_API_KEY
@@ -221,6 +237,7 @@ echo $GOOGLE_APPLICATION_CREDENTIALS
 ```
 
 **Set Environment Variables:**
+
 ```bash
 # Linux/Mac
 export CODEX_API_KEY="your-api-key"
@@ -230,6 +247,7 @@ set CODEX_API_KEY=your-api-key
 ```
 
 **Programmatic Configuration:**
+
 ```python
 from uutel.core.auth import ApiKeyAuth
 
@@ -244,6 +262,7 @@ AuthenticationError: OAuth authentication failed
 ```
 
 **Debugging OAuth:**
+
 ```python
 from uutel.core.auth import OAuthAuth
 
@@ -267,6 +286,7 @@ if not result.success:
 ### Problem: Token Expiry
 
 **Check Token Status:**
+
 ```python
 auth_result = await auth_handler.authenticate()
 if auth_result.expires_at:
@@ -277,7 +297,7 @@ if auth_result.expires_at:
         await auth_handler.refresh_token()
 ```
 
----
+______________________________________________________________________
 
 ## Model and Completion Issues
 
@@ -288,6 +308,7 @@ ModelNotFoundError: Model 'invalid-model' not found
 ```
 
 **Check Available Models:**
+
 ```python
 from uutel.providers.codex.custom_llm import CodexCustomLLM
 
@@ -298,6 +319,7 @@ for model in codex.supported_models:
 ```
 
 **Use Correct Model Names:**
+
 ```python
 # Correct usage
 response = litellm.completion(
@@ -309,6 +331,7 @@ response = litellm.completion(
 ### Problem: Empty or Invalid Responses
 
 **Debug Response Structure:**
+
 ```python
 response = litellm.completion(
     model="my-custom-llm/codex-large",
@@ -328,13 +351,16 @@ TokenLimitError: Token limit exceeded
 ```
 
 **Solutions:**
+
 1. **Reduce message length:**
+
    ```python
    # Truncate long messages
    content = long_content[:1000] + "..." if len(long_content) > 1000 else long_content
    ```
 
-2. **Use appropriate max_tokens:**
+1. **Use appropriate max_tokens:**
+
    ```python
    response = litellm.completion(
        model="my-custom-llm/codex-large",
@@ -343,7 +369,8 @@ TokenLimitError: Token limit exceeded
    )
    ```
 
-3. **Count tokens beforehand:**
+1. **Count tokens beforehand:**
+
    ```python
    import tiktoken
 
@@ -352,7 +379,7 @@ TokenLimitError: Token limit exceeded
    print(f"Token count: {token_count}")
    ```
 
----
+______________________________________________________________________
 
 ## Streaming Problems
 
@@ -369,6 +396,7 @@ response = litellm.completion(
 ```
 
 **Debug Streaming:**
+
 ```python
 response = litellm.completion(
     model="my-custom-llm/codex-large",
@@ -399,6 +427,7 @@ AttributeError: 'dict' object has no attribute 'choices'
 **Understanding Chunk Format:**
 
 UUTEL uses `GenericStreamingChunk` format:
+
 ```python
 {
     "text": "content here",
@@ -411,6 +440,7 @@ UUTEL uses `GenericStreamingChunk` format:
 ```
 
 **Correct Streaming Handling:**
+
 ```python
 for chunk in response:
     if isinstance(chunk, dict):
@@ -426,6 +456,7 @@ for chunk in response:
 ### Problem: Async Streaming Issues
 
 **Correct Async Pattern:**
+
 ```python
 import asyncio
 
@@ -443,7 +474,7 @@ async def stream_example():
 asyncio.run(stream_example())
 ```
 
----
+______________________________________________________________________
 
 ## Tool Calling Issues
 
@@ -454,6 +485,7 @@ ValidationError: Invalid tool schema
 ```
 
 **Validate Tool Schema:**
+
 ```python
 from uutel import validate_tool_schema
 
@@ -487,6 +519,7 @@ print(f"Found {len(tool_calls)} tool calls")  # Returns 0
 ```
 
 **Debug Tool Call Extraction:**
+
 ```python
 from uutel import extract_tool_calls_from_response
 
@@ -526,6 +559,7 @@ print(f"Mock tool calls: {len(tool_calls)}")
 ### Problem: Tool Function Execution Errors
 
 **Safe Tool Execution:**
+
 ```python
 import json
 from uutel import create_tool_call_response
@@ -573,13 +607,14 @@ for tool_call in tool_calls:
     print(f"Tool response: {response}")
 ```
 
----
+______________________________________________________________________
 
 ## Performance Issues
 
 ### Problem: Slow Response Times
 
 **Profile Performance:**
+
 ```python
 import time
 from uutel.providers.codex.custom_llm import CodexCustomLLM
@@ -597,6 +632,7 @@ print(f"Response time: {end_time - start_time:.2f} seconds")
 ```
 
 **Optimize with Async:**
+
 ```python
 import asyncio
 import time
@@ -624,6 +660,7 @@ asyncio.run(async_completions())
 ### Problem: Memory Usage
 
 **Monitor Memory:**
+
 ```python
 import psutil
 import os
@@ -644,6 +681,7 @@ print(f"Memory after: {process.memory_info().rss / 1024 / 1024:.1f} MB")
 ### Problem: High CPU Usage
 
 **Optimize Tool Validation:**
+
 ```python
 from uutel import validate_tool_schema
 
@@ -657,7 +695,7 @@ def cached_validate_tool(tool):
     return validation_cache[tool_hash]
 ```
 
----
+______________________________________________________________________
 
 ## Network and Connectivity
 
@@ -668,6 +706,7 @@ NetworkError: Request timeout
 ```
 
 **Configure Timeout:**
+
 ```python
 from uutel import create_http_client, RetryConfig
 
@@ -683,6 +722,7 @@ http_client = create_http_client(
 ```
 
 **Environment Configuration:**
+
 ```bash
 export UUTEL_TIMEOUT=60
 export UUTEL_MAX_RETRIES=5
@@ -695,6 +735,7 @@ SSL: CERTIFICATE_VERIFY_FAILED
 ```
 
 **Solutions:**
+
 ```python
 import ssl
 import httpx
@@ -713,6 +754,7 @@ client = httpx.AsyncClient(
 ### Problem: Proxy Configuration
 
 **Configure Proxy:**
+
 ```python
 import httpx
 
@@ -725,18 +767,20 @@ client = httpx.AsyncClient(proxies=proxies)
 ```
 
 **Environment Variables:**
+
 ```bash
 export HTTP_PROXY=http://proxy.company.com:8080
 export HTTPS_PROXY=http://proxy.company.com:8080
 ```
 
----
+______________________________________________________________________
 
 ## Development and Testing
 
 ### Problem: Tests Failing
 
 **Run Specific Tests:**
+
 ```bash
 # Run all tests
 uv run pytest
@@ -752,6 +796,7 @@ uv run pytest --cov=src/uutel tests/
 ```
 
 **Debug Test Failures:**
+
 ```python
 import pytest
 
@@ -766,6 +811,7 @@ ImportError: No module named 'uutel'
 ```
 
 **Install in Development Mode:**
+
 ```bash
 # With uv
 uv pip install -e .
@@ -784,6 +830,7 @@ RuntimeError: asyncio.run() cannot be called from a running event loop
 ```
 
 **Use Proper Async Testing:**
+
 ```python
 import asyncio
 import pytest
@@ -803,7 +850,7 @@ def test_async_function_manual():
     assert result is not None
 ```
 
----
+______________________________________________________________________
 
 ## Logging and Debugging
 
@@ -826,6 +873,7 @@ logger.info("Info message")
 ```
 
 **Environment Variable:**
+
 ```bash
 export UUTEL_LOG_LEVEL=DEBUG
 ```
@@ -833,6 +881,7 @@ export UUTEL_LOG_LEVEL=DEBUG
 ### Problem: No Log Output
 
 **Check Logger Configuration:**
+
 ```python
 from uutel.core.logging_config import get_logger
 
@@ -847,6 +896,7 @@ logger.error("Test error message - should appear")
 ### Problem: Too Verbose Logging
 
 **Filter Logs:**
+
 ```python
 import logging
 
@@ -858,7 +908,7 @@ logging.getLogger("litellm").setLevel(logging.WARNING)
 logging.getLogger("uutel").setLevel(logging.INFO)
 ```
 
----
+______________________________________________________________________
 
 ## Common Error Messages
 
@@ -907,15 +957,15 @@ logging.getLogger("uutel").setLevel(logging.INFO)
 **Cause:** Unsupported model name
 **Solution:** Use supported model names from provider
 
----
+______________________________________________________________________
 
 ## Getting Help
 
 ### Check Documentation
 
 1. **API Reference:** [API.md](API.md)
-2. **Examples:** [examples/](examples/)
-3. **Source Code:** Browse `src/uutel/` for implementation details
+1. **Examples:** [examples/](examples/)
+1. **Source Code:** Browse `src/uutel/` for implementation details
 
 ### Enable Comprehensive Debug Logging
 
@@ -963,12 +1013,12 @@ except Exception as e:
 When reporting issues, please include:
 
 1. **UUTEL version:** `python -c "import uutel; print(uutel.__version__)"`
-2. **Python version:** `python --version`
-3. **LiteLLM version:** `python -c "import litellm; print(litellm.__version__)"`
-4. **Operating system:** `uname -a` (Linux/Mac) or `systeminfo` (Windows)
-5. **Complete error traceback**
-6. **Minimal reproduction code**
-7. **Expected vs actual behavior**
+1. **Python version:** `python --version`
+1. **LiteLLM version:** `python -c "import litellm; print(litellm.__version__)"`
+1. **Operating system:** `uname -a` (Linux/Mac) or `systeminfo` (Windows)
+1. **Complete error traceback**
+1. **Minimal reproduction code**
+1. **Expected vs actual behavior**
 
 ### Community Support
 

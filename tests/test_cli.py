@@ -127,7 +127,9 @@ class TestUUTELCLI:
     ) -> None:
         """Usage block should reflect current RECORDED_FIXTURES without manual updates."""
 
-        patched_fixtures = [dict(entry) for entry in recorded_examples.RECORDED_FIXTURES]
+        patched_fixtures = [
+            dict(entry) for entry in recorded_examples.RECORDED_FIXTURES
+        ]
         patched_fixtures.append(
             {
                 "label": "Patched Codex",
@@ -244,7 +246,9 @@ class TestUUTELCLI:
 
         mock_response = MagicMock()
         mock_response.choices = [MagicMock()]
-        mock_response.choices[0].message.content = (
+        mock_response.choices[
+            0
+        ].message.content = (
             "Result \x1b[31mtext\x1b[0m\x90ignored payload\x9c!\x1b]2;title\x07"
         )
         mock_completion.return_value = mock_response

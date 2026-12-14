@@ -1,9 +1,9 @@
 # this_file: src/uutel/__init__.py
 """UUTEL: The Universal AI Provider for LiteLLM
 
-Tired of maintaining separate API clients for Claude Code, Gemini CLI, Google Cloud Code, and OpenAI Codex? 
-So were we. UUTEL extends LiteLLM's provider ecosystem by implementing the Universal Unit (UU) pattern. 
-It wraps these disparate CLI tools and APIs into standard LiteLLM providers. 
+Tired of maintaining separate API clients for Claude Code, Gemini CLI, Google Cloud Code, and OpenAI Codex?
+So were we. UUTEL extends LiteLLM's provider ecosystem by implementing the Universal Unit (UU) pattern.
+It wraps these disparate CLI tools and APIs into standard LiteLLM providers.
 
 Why use this?
 - Drop-in compatibility with anything that speaks LiteLLM (or standard OpenAI format).

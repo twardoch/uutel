@@ -2,7 +2,7 @@
 """Subprocess execution utilities.
 
 This module handles running CLI tools (like `claude` or `gemini`) in the background.
-It provides standard synchronous execution, streaming output (for real-time typing effects), 
+It provides standard synchronous execution, streaming output (for real-time typing effects),
 and async support.
 """
 
@@ -43,7 +43,7 @@ class SubprocessResult:
 def _build_env(extra_env: Mapping[str, str] | None) -> dict[str, str]:
     """Merge extra environment variables with the system environment.
 
-    Useful when passing temporary auth tokens or config flags to a CLI tool 
+    Useful when passing temporary auth tokens or config flags to a CLI tool
     without polluting the global environment.
     """
 
@@ -75,7 +75,7 @@ def run_subprocess(
     Raises:
         UUTELError: If the command isn't found or times out.
         subprocess.CalledProcessError: If check=True and the command fails.
-        
+
     Returns:
         A SubprocessResult with the exit code and outputs.
     """

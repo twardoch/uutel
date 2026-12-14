@@ -1,27 +1,27 @@
 {
-  "id": "chatcmpl-REDACTED",
-  "object": "chat.completion",
-  "created": 1759357141,
-  "model": "gpt-4o-codex",
-  "status": "completed",
-  "choices": [
-    {
-      "index": 0,
-      "message": {
-        "role": "assistant",
-        "content": "Absolutely—here's a safe sorter that keeps the original list untouched, filters out None entries, and returns a stable sorted copy.\n\n```python\nfrom collections.abc import Sequence\n\ndef tidy_sort(values: Sequence[int | float | None]) -> list[int | float]:\n    clean = [value for value in values if value is not None]\n    return sorted(clean)\n\nprint(tidy_sort([5, None, 2, 1]))\n```"
-      },
-      "finish_reason": "stop"
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 34,
-    "completion_tokens": 96,
-    "total_tokens": 130
-  },
-  "account": {
-    "id": "acct_REDACTED",
-    "subscription": "chatgpt-plus",
-    "quota_remaining": 95000
-  }
+	"id": "chatcmpl-REDACTED",
+	"object": "chat.completion",
+	"created": 1759357141,
+	"model": "gpt-4o-codex",
+	"status": "completed",
+	"choices": [
+		{
+			"index": 0,
+			"message": {
+				"role": "assistant",
+				"content": "Absolutely—here's a safe sorter that keeps the original list untouched, filters out None entries, and returns a stable sorted copy.\n\n```python\nfrom collections.abc import Sequence\n\ndef tidy_sort(values: Sequence[int | float | None]) -> list[int | float]:\n    clean = [value for value in values if value is not None]\n    return sorted(clean)\n\nprint(tidy_sort([5, None, 2, 1]))\n```"
+			},
+			"finish_reason": "stop"
+		}
+	],
+	"usage": {
+		"prompt_tokens": 34,
+		"completion_tokens": 96,
+		"total_tokens": 130
+	},
+	"account": {
+		"id": "acct_REDACTED",
+		"subscription": "chatgpt-plus",
+		"quota_remaining": 95000
+	}
 }

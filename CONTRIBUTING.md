@@ -5,12 +5,14 @@ Welcome to UUTEL! We appreciate your interest in contributing to the Universal A
 ## Quick Start for Contributors
 
 1. **Fork and Clone**
+
    ```bash
    git clone https://github.com/yourusername/uutel.git
    cd uutel
    ```
 
-2. **Set Up Development Environment**
+1. **Set Up Development Environment**
+
    ```bash
    # Install uv if not already installed
    curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -22,7 +24,8 @@ Welcome to UUTEL! We appreciate your interest in contributing to the Universal A
    make setup
    ```
 
-3. **Verify Installation**
+1. **Verify Installation**
+
    ```bash
    # Run tests to ensure everything works
    uvx hatch run test
@@ -53,6 +56,7 @@ UUTEL uses modern Python tooling for an excellent developer experience:
 ### Environment Setup
 
 #### Option 1: Using Hatch (Recommended)
+
 ```bash
 # Install hatch if not already installed
 pip install hatch
@@ -77,6 +81,7 @@ hatch run typecheck
 ```
 
 #### Option 2: Using uv
+
 ```bash
 # Install all dependencies including dev tools
 uv sync --all-extras
@@ -98,6 +103,7 @@ uv run mypy src/uutel tests
 ```
 
 #### Option 3: Using Make Commands
+
 ```bash
 # See all available commands
 make help
@@ -181,13 +187,14 @@ pre-commit run --all-files
 ### Test Types
 
 1. **Unit Tests**: Test individual functions and classes
-2. **Integration Tests**: Test component interactions
-3. **Performance Tests**: Ensure speed requirements
-4. **Security Tests**: Validate security practices
+1. **Integration Tests**: Test component interactions
+1. **Performance Tests**: Ensure speed requirements
+1. **Security Tests**: Validate security practices
 
 ### Writing Tests
 
 #### Test Naming Convention
+
 ```python
 def test_function_name_when_condition_then_expected_result():
     """Test function behavior under specific conditions."""
@@ -195,6 +202,7 @@ def test_function_name_when_condition_then_expected_result():
 ```
 
 #### Test Structure
+
 ```python
 def test_validate_tool_schema_when_valid_schema_then_returns_true():
     """Test that validate_tool_schema returns True for valid OpenAI tool schema."""
@@ -215,6 +223,7 @@ def test_validate_tool_schema_when_valid_schema_then_returns_true():
 ```
 
 #### Async Tests
+
 ```python
 import pytest
 
@@ -266,18 +275,20 @@ uvx hatch run test -m integration
 UUTEL follows TDD principles:
 
 1. **RED**: Write a failing test
-2. **GREEN**: Write minimal code to pass
-3. **REFACTOR**: Clean up while keeping tests green
-4. **REPEAT**: Next feature
+1. **GREEN**: Write minimal code to pass
+1. **REFACTOR**: Clean up while keeping tests green
+1. **REPEAT**: Next feature
 
 ### Development Process
 
 1. **Create Feature Branch**
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
 
-2. **Write Tests First**
+1. **Write Tests First**
+
    ```bash
    # Write failing test
    echo "def test_new_feature(): assert False" >> tests/test_new_module.py
@@ -286,7 +297,8 @@ UUTEL follows TDD principles:
    make test
    ```
 
-3. **Implement Feature**
+1. **Implement Feature**
+
    ```bash
    # Write minimal code to pass test
    # Edit source files
@@ -295,7 +307,8 @@ UUTEL follows TDD principles:
    make test
    ```
 
-4. **Ensure Quality**
+1. **Ensure Quality**
+
    ```bash
    # Run all quality checks
    make check
@@ -304,7 +317,8 @@ UUTEL follows TDD principles:
    make ci
    ```
 
-5. **Commit Changes**
+1. **Commit Changes**
+
    ```bash
    # Stage changes
    git add .
@@ -326,6 +340,7 @@ Use conventional commit messages for automatic versioning:
 - `chore:` - Maintenance tasks
 
 Examples:
+
 ```bash
 git commit -m "feat: add streaming support for Claude Code provider"
 git commit -m "fix: handle network timeout in authentication"
@@ -338,24 +353,28 @@ git commit -m "test: add edge case tests for tool validation"
 ### Before Submitting
 
 1. **All Tests Pass**
+
    ```bash
    make ci
    ```
 
-2. **Code Coverage Maintained**
+1. **Code Coverage Maintained**
+
    ```bash
    make test-cov
    # Ensure coverage stays above 90%
    ```
 
-3. **Code Quality Checks**
+1. **Code Quality Checks**
+
    ```bash
    make check
    make typecheck
    make security
    ```
 
-4. **Documentation Updated**
+1. **Documentation Updated**
+
    - Update relevant docstrings
    - Add examples if needed
    - Update CHANGELOG.md if significant
@@ -414,26 +433,27 @@ uutel/
 ### Design Patterns
 
 1. **Universal Unit Pattern**: All providers inherit from `BaseUU`
-2. **Composition over Inheritance**: Use composition for complex behaviors
-3. **Dependency Injection**: Accept dependencies as parameters
-4. **Fail Fast**: Validate early, handle errors gracefully
+1. **Composition over Inheritance**: Use composition for complex behaviors
+1. **Dependency Injection**: Accept dependencies as parameters
+1. **Fail Fast**: Validate early, handle errors gracefully
 
 ### Provider Implementation Guidelines
 
 When implementing new providers:
 
 1. **Follow UU Pattern**: Extend `BaseUU`
-2. **Implement Required Methods**: `completion()`, `stream_completion()`
-3. **Add Authentication**: Create `{Provider}Auth` class
-4. **Message Transformation**: Implement format conversion
-5. **Error Handling**: Map provider errors to UUTEL exceptions
-6. **Tests**: Comprehensive test coverage
+1. **Implement Required Methods**: `completion()`, `stream_completion()`
+1. **Add Authentication**: Create `{Provider}Auth` class
+1. **Message Transformation**: Implement format conversion
+1. **Error Handling**: Map provider errors to UUTEL exceptions
+1. **Tests**: Comprehensive test coverage
 
 ## Common Tasks
 
 ### Adding a New Utility Function
 
 1. **Write Test First**
+
    ```python
    # tests/test_utils.py
    def test_new_utility_when_called_then_returns_expected():
@@ -441,7 +461,8 @@ When implementing new providers:
        assert result == "expected"
    ```
 
-2. **Implement Function**
+1. **Implement Function**
+
    ```python
    # src/uutel/core/utils.py
    def new_utility(input_value: str) -> str:
@@ -449,7 +470,8 @@ When implementing new providers:
        return process(input_value)
    ```
 
-3. **Add to Exports**
+1. **Add to Exports**
+
    ```python
    # src/uutel/__init__.py
    from .core.utils import new_utility
@@ -502,20 +524,20 @@ python -m cProfile -s cumulative examples/performance_test.py
 If you're stuck:
 
 1. Check existing tests for similar patterns
-2. Review the architecture documentation
-3. Look at examples in the `examples/` directory
-4. Search existing issues and discussions
-5. Create a new issue with specific details
+1. Review the architecture documentation
+1. Look at examples in the `examples/` directory
+1. Search existing issues and discussions
+1. Create a new issue with specific details
 
 ## Release Process
 
 UUTEL uses automated semantic versioning:
 
 1. **Conventional Commits**: Use proper commit messages
-2. **Automatic Versioning**: Based on commit types
-3. **Changelog Generation**: Automatically updated
-4. **GitHub Releases**: Created automatically
-5. **PyPI Publishing**: Automated on release
+1. **Automatic Versioning**: Based on commit types
+1. **Changelog Generation**: Automatically updated
+1. **GitHub Releases**: Created automatically
+1. **PyPI Publishing**: Automated on release
 
 ### Version Types
 
@@ -528,10 +550,10 @@ UUTEL uses automated semantic versioning:
 ### Key Principles
 
 1. **Simplicity First**: Avoid over-engineering
-2. **Test Everything**: Untested code is broken code
-3. **Document Decisions**: Why, not just what
-4. **Performance Matters**: Keep overhead minimal
-5. **Security Conscious**: Handle credentials securely
+1. **Test Everything**: Untested code is broken code
+1. **Document Decisions**: Why, not just what
+1. **Performance Matters**: Keep overhead minimal
+1. **Security Conscious**: Handle credentials securely
 
 ### Quality Gates
 

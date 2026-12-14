@@ -23,6 +23,7 @@ class CodexUU(BaseUU): ...
 ```
 
 **Benefits:**
+
 - Consistent naming across all providers
 - Clear inheritance hierarchy
 - Easy to identify UUTEL components
@@ -43,6 +44,7 @@ class ProviderUU(BaseUU):
 ### 3. Interface Segregation
 
 Clean, focused interfaces for each concern:
+
 - `BaseAuth`: Authentication management
 - `BaseUU`: Core provider functionality
 - Tool calling utilities: Modular function-based design
@@ -54,6 +56,7 @@ Clean, focused interfaces for each concern:
 Located in `src/uutel/core/`, this layer provides:
 
 #### BaseUU Class (`core/base.py`)
+
 ```python
 class BaseUU(CustomLLM):
     """Universal base class for all UUTEL providers."""
@@ -66,6 +69,7 @@ class BaseUU(CustomLLM):
 ```
 
 #### Authentication Framework (`core/auth.py`)
+
 ```python
 @dataclass
 class AuthResult:
@@ -84,6 +88,7 @@ class BaseAuth:
 ```
 
 #### Exception Hierarchy (`core/exceptions.py`)
+
 ```
 UUTELError (base)
 ├── AuthenticationError
@@ -95,6 +100,7 @@ UUTELError (base)
 ```
 
 #### Utilities (`core/utils.py`)
+
 - Message transformation functions
 - HTTP client creation with retry logic
 - Model validation and provider extraction
@@ -119,6 +125,7 @@ providers/
 ```
 
 #### Provider Implementation Pattern
+
 ```python
 # provider.py
 class ProviderUU(BaseUU):
@@ -147,6 +154,7 @@ class ProviderUU(BaseUU):
 Comprehensive testing strategy with 84% coverage:
 
 #### Test Organization
+
 ```
 tests/
 ├── conftest.py          # Pytest configuration and fixtures
@@ -159,12 +167,14 @@ tests/
 ```
 
 #### Testing Patterns
+
 - **Test-Driven Development**: Tests written before implementation
 - **Fixtures**: Reusable test components in `conftest.py`
 - **Parametrized Tests**: Testing multiple scenarios efficiently
 - **Mock-based Testing**: Isolating units under test
 
 #### Example Test Structure
+
 ```python
 class TestToolSchemaValidation:
     """Test tool schema validation functionality."""
@@ -184,12 +194,14 @@ class TestToolSchemaValidation:
 ### Layer 4: Quality Assurance
 
 #### Code Quality Tools
+
 - **Ruff**: Fast linting and formatting
 - **MyPy**: Static type checking
 - **Bandit**: Security scanning
 - **Pre-commit**: Automated quality checks
 
 #### CI/CD Pipeline (`.github/workflows/ci.yml`)
+
 ```yaml
 jobs:
   test:      # Multi-platform testing (Ubuntu, macOS, Windows)
@@ -202,6 +214,7 @@ jobs:
 ## Design Patterns
 
 ### 1. Template Method Pattern (BaseUU)
+
 ```python
 class BaseUU:
     def completion(self, model, messages, **kwargs):
@@ -217,6 +230,7 @@ class BaseUU:
 ```
 
 ### 2. Strategy Pattern (Authentication)
+
 ```python
 # Different authentication strategies
 class APIKeyAuth(BaseAuth): ...
@@ -230,6 +244,7 @@ class ProviderUU(BaseUU):
 ```
 
 ### 3. Factory Pattern (HTTP Clients)
+
 ```python
 def create_http_client(async_client=False, timeout=None, retry_config=None):
     """Factory for creating configured HTTP clients."""
@@ -239,6 +254,7 @@ def create_http_client(async_client=False, timeout=None, retry_config=None):
 ```
 
 ### 4. Facade Pattern (Tool Calling)
+
 ```python
 # Simple interface hiding complex tool calling logic
 def validate_tool_schema(tool): ...
@@ -250,16 +266,19 @@ def extract_tool_calls_from_response(response): ...
 ## Data Flow Architecture
 
 ### 1. Request Flow
+
 ```
 User Request → BaseUU.completion() → Provider Auth → Message Transform → API Call → Response Transform → User
 ```
 
 ### 2. Streaming Flow
+
 ```
 User Request → BaseUU.streaming() → Provider Auth → Message Transform → Stream API → Chunk Processing → User
 ```
 
 ### 3. Tool Calling Flow
+
 ```
 User Request → Tool Validation → Provider Transform → API Call → Tool Extraction → Response Creation → User
 ```
@@ -269,6 +288,7 @@ User Request → Tool Validation → Provider Transform → API Call → Tool Ex
 ### Adding a New Provider
 
 1. **Create Provider Directory**
+
    ```
    src/uutel/providers/new_provider/
    ├── __init__.py
@@ -278,7 +298,8 @@ User Request → Tool Validation → Provider Transform → API Call → Tool Ex
    └── transforms.py
    ```
 
-2. **Implement Provider Class**
+1. **Implement Provider Class**
+
    ```python
    class NewProviderUU(BaseUU):
        def __init__(self):
@@ -287,20 +308,23 @@ User Request → Tool Validation → Provider Transform → API Call → Tool Ex
            self.supported_models = ["model-1"]
    ```
 
-3. **Add Authentication**
+1. **Add Authentication**
+
    ```python
    class NewProviderAuth(BaseAuth):
        def authenticate(self, **kwargs) -> AuthResult: ...
    ```
 
-4. **Write Tests**
+1. **Write Tests**
+
    ```python
    # tests/test_new_provider.py
    class TestNewProviderUU:
        def test_completion(self): ...
    ```
 
-5. **Update Package Exports**
+1. **Update Package Exports**
+
    ```python
    # src/uutel/__init__.py
    from .providers.new_provider import NewProviderUU
@@ -320,12 +344,14 @@ def custom_tool_validator(tool: Dict) -> bool:
 ## Performance Considerations
 
 ### 1. Connection Pooling
+
 ```python
 # HTTP clients reuse connections
 client = httpx.Client()  # Reused across requests
 ```
 
 ### 2. Async Support
+
 ```python
 # Full async/await support
 async def acompletion(self, ...):
@@ -334,6 +360,7 @@ async def acompletion(self, ...):
 ```
 
 ### 3. Streaming Optimization
+
 ```python
 # Efficient chunk processing
 def streaming(self, ...):
@@ -344,12 +371,14 @@ def streaming(self, ...):
 ## Security Architecture
 
 ### 1. Credential Management
+
 - Environment variable support
 - Secure token storage
 - Automatic token refresh
 - No hardcoded secrets
 
 ### 2. Input Validation
+
 ```python
 def validate_model_name(model: str) -> bool:
     """Prevent injection attacks through model names."""
@@ -357,6 +386,7 @@ def validate_model_name(model: str) -> bool:
 ```
 
 ### 3. Error Handling
+
 ```python
 try:
     response = make_api_call()
@@ -368,6 +398,7 @@ except Exception as e:
 ## Monitoring and Observability
 
 ### 1. Structured Logging
+
 ```python
 from loguru import logger
 
@@ -375,6 +406,7 @@ logger.info("Making API request", provider=self.provider_name, model=model)
 ```
 
 ### 2. Error Context
+
 ```python
 def format_error_message(error: Exception, provider: str) -> str:
     """Include provider context in error messages."""
@@ -382,6 +414,7 @@ def format_error_message(error: Exception, provider: str) -> str:
 ```
 
 ### 3. Health Checks
+
 ```python
 def is_provider_healthy(self) -> bool:
     """Check if provider is accessible."""
@@ -395,6 +428,7 @@ def is_provider_healthy(self) -> bool:
 ## Future Architecture Considerations
 
 ### 1. Plugin System
+
 ```python
 # Future: Dynamic provider loading
 def register_provider(provider_class: Type[BaseUU]):
@@ -403,6 +437,7 @@ def register_provider(provider_class: Type[BaseUU]):
 ```
 
 ### 2. Configuration Management
+
 ```python
 # Future: Centralized configuration
 @dataclass
@@ -414,6 +449,7 @@ class ProviderConfig:
 ```
 
 ### 3. Caching Layer
+
 ```python
 # Future: Response caching
 class CachedUU(BaseUU):
@@ -429,6 +465,7 @@ class CachedUU(BaseUU):
 ## Summary
 
 UUTEL's architecture prioritizes:
+
 - **Simplicity**: Clear patterns and minimal complexity
 - **Extensibility**: Easy to add new providers
 - **Testability**: Comprehensive test coverage and TDD approach

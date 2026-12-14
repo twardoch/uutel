@@ -1,41 +1,41 @@
 {
-  "response": {
-    "candidates": [
-      {
-        "content": {
-          "role": "MODEL",
-          "parts": [
-            {
-              "text": "Before deploying, confirm `gcloud auth application-default print-access-token` works for the active project, export `CLOUD_CODE_PROJECT`, run integration tests, snapshot Terraform state, and watch Cloud Monitoring during rollout."
-            }
-          ]
-        },
-        "finishReason": "STOP",
-        "safetyRatings": [
-          {
-            "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
-            "probability": "NEGLIGIBLE"
-          },
-          {
-            "category": "HARM_CATEGORY_HARASSMENT",
-            "probability": "NEGLIGIBLE"
-          },
-          {
-            "category": "HARM_CATEGORY_HATE_SPEECH",
-            "probability": "NEGLIGIBLE"
-          },
-          {
-            "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            "probability": "NEGLIGIBLE"
-          }
-        ],
-        "index": 0
-      }
-    ],
-    "usageMetadata": {
-      "promptTokenCount": 32,
-      "candidatesTokenCount": 88,
-      "totalTokenCount": 120
-    }
-  }
+	"response": {
+		"candidates": [
+			{
+				"content": {
+					"role": "MODEL",
+					"parts": [
+						{
+							"text": "Before deploying, confirm `gcloud auth application-default print-access-token` works for the active project, export `CLOUD_CODE_PROJECT`, run integration tests, snapshot Terraform state, and watch Cloud Monitoring during rollout."
+						}
+					]
+				},
+				"finishReason": "STOP",
+				"safetyRatings": [
+					{
+						"category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+						"probability": "NEGLIGIBLE"
+					},
+					{
+						"category": "HARM_CATEGORY_HARASSMENT",
+						"probability": "NEGLIGIBLE"
+					},
+					{
+						"category": "HARM_CATEGORY_HATE_SPEECH",
+						"probability": "NEGLIGIBLE"
+					},
+					{
+						"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+						"probability": "NEGLIGIBLE"
+					}
+				],
+				"index": 0
+			}
+		],
+		"usageMetadata": {
+			"promptTokenCount": 32,
+			"candidatesTokenCount": 88,
+			"totalTokenCount": 120
+		}
+	}
 }

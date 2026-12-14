@@ -3,7 +3,7 @@
 """UUTEL core functionality: Data processing and configuration.
 
 This module provides the core data structures and processing logic.
-It validates input data, applies configuration options, and transforms 
+It validates input data, applies configuration options, and transforms
 it into a structured dictionary.
 
 If it breaks, check your config object and make sure your data isn't empty.
@@ -41,7 +41,7 @@ def process_data(
     """Transform input data into a structured dictionary.
 
     It adds type information and applies any provided configuration settings
-    to each item in the data list. 
+    to each item in the data list.
 
     Args:
         data: A list of items to process. Cannot be empty.

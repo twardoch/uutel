@@ -17,7 +17,7 @@ UUTEL extends LiteLLM with custom AI providers including Claude Code, Gemini CLI
 - [Advanced Usage](#advanced-usage)
 - [Configuration](#configuration)
 
----
+______________________________________________________________________
 
 ## Installation
 
@@ -47,7 +47,7 @@ uv add uutel
 uv add uutel[providers]
 ```
 
----
+______________________________________________________________________
 
 ## Quick Start
 
@@ -85,7 +85,7 @@ for chunk in response:
         print(chunk.choices[0].delta.content, end="")
 ```
 
----
+______________________________________________________________________
 
 ## Core Components
 
@@ -108,6 +108,7 @@ class CustomProviderUU(BaseUU):
 ```
 
 **Key Methods:**
+
 - `completion(*args, **kwargs) -> ModelResponse`
 - `acompletion(*args, **kwargs) -> ModelResponse`
 - `streaming(*args, **kwargs) -> Iterator[GenericStreamingChunk]`
@@ -183,7 +184,7 @@ service_auth = ServiceAccountAuth(
 result = await service_auth.authenticate()
 ```
 
----
+______________________________________________________________________
 
 ## Provider Integration
 
@@ -214,6 +215,7 @@ litellm.custom_provider_map = [
 ```
 
 **Supported Models:**
+
 - `codex-large` - High capability model
 - `codex-mini` - Fast, lightweight model
 - `codex-turbo` - Balanced performance
@@ -246,7 +248,7 @@ gemini = GeminiCLIUU()
 # Vertex AI integration
 ```
 
----
+______________________________________________________________________
 
 ## Tool Calling
 
@@ -385,7 +387,7 @@ response = litellm.completion(
 #     )
 ```
 
----
+______________________________________________________________________
 
 ## Message Transformation
 
@@ -433,7 +435,7 @@ transformed = transform_openai_to_provider(
 )
 ```
 
----
+______________________________________________________________________
 
 ## Error Handling
 
@@ -549,7 +551,7 @@ token_error = create_token_limit_error(
 )
 ```
 
----
+______________________________________________________________________
 
 ## Advanced Usage
 
@@ -633,7 +635,7 @@ print(f"Has Docker: {env_info.has_docker}")
 print(f"Architecture: {env_info.arch}")
 ```
 
----
+______________________________________________________________________
 
 ## Configuration
 
@@ -690,44 +692,44 @@ logger.debug("Request parameters: %s", params)
 logger.error("Request failed: %s", error)
 ```
 
----
+______________________________________________________________________
 
 ## API Reference Summary
 
 ### Core Modules
 
-| Module | Description |
-|--------|-------------|
-| `uutel.core.base` | BaseUU class and core abstractions |
-| `uutel.core.auth` | Authentication classes and utilities |
-| `uutel.core.utils` | Utility functions for transformation and validation |
-| `uutel.core.exceptions` | Exception classes and error handling |
-| `uutel.core.config` | Configuration management |
-| `uutel.core.logging_config` | Logging setup and utilities |
+| Module                      | Description                                         |
+| --------------------------- | --------------------------------------------------- |
+| `uutel.core.base`           | BaseUU class and core abstractions                  |
+| `uutel.core.auth`           | Authentication classes and utilities                |
+| `uutel.core.utils`          | Utility functions for transformation and validation |
+| `uutel.core.exceptions`     | Exception classes and error handling                |
+| `uutel.core.config`         | Configuration management                            |
+| `uutel.core.logging_config` | Logging setup and utilities                         |
 
 ### Provider Modules
 
-| Module | Description | Status |
-|--------|-------------|---------|
-| `uutel.providers.codex` | OpenAI Codex integration | ✅ Available |
-| `uutel.providers.claude_code` | Anthropic Claude Code integration | 🚧 Planned |
-| `uutel.providers.gemini_cli` | Google Gemini CLI integration | 🚧 Planned |
-| `uutel.providers.cloud_code` | Google Cloud Code integration | 🚧 Planned |
+| Module                        | Description                       | Status       |
+| ----------------------------- | --------------------------------- | ------------ |
+| `uutel.providers.codex`       | OpenAI Codex integration          | ✅ Available |
+| `uutel.providers.claude_code` | Anthropic Claude Code integration | 🚧 Planned   |
+| `uutel.providers.gemini_cli`  | Google Gemini CLI integration     | 🚧 Planned   |
+| `uutel.providers.cloud_code`  | Google Cloud Code integration     | 🚧 Planned   |
 
 ### Key Functions
 
-| Function | Module | Description |
-|----------|---------|-------------|
-| `validate_tool_schema()` | `uutel.core.utils` | Validate OpenAI tool schemas |
-| `transform_openai_tools_to_provider()` | `uutel.core.utils` | Transform tools to provider format |
-| `create_tool_call_response()` | `uutel.core.utils` | Create tool call response messages |
-| `extract_tool_calls_from_response()` | `uutel.core.utils` | Extract tool calls from responses |
-| `transform_openai_to_provider()` | `uutel.core.utils` | Transform messages to provider format |
-| `create_http_client()` | `uutel.core.utils` | Create configured HTTP client |
-| `validate_model_name()` | `uutel.core.utils` | Validate model name format |
-| `get_logger()` | `uutel.core.logging_config` | Get configured logger instance |
+| Function                               | Module                      | Description                           |
+| -------------------------------------- | --------------------------- | ------------------------------------- |
+| `validate_tool_schema()`               | `uutel.core.utils`          | Validate OpenAI tool schemas          |
+| `transform_openai_tools_to_provider()` | `uutel.core.utils`          | Transform tools to provider format    |
+| `create_tool_call_response()`          | `uutel.core.utils`          | Create tool call response messages    |
+| `extract_tool_calls_from_response()`   | `uutel.core.utils`          | Extract tool calls from responses     |
+| `transform_openai_to_provider()`       | `uutel.core.utils`          | Transform messages to provider format |
+| `create_http_client()`                 | `uutel.core.utils`          | Create configured HTTP client         |
+| `validate_model_name()`                | `uutel.core.utils`          | Validate model name format            |
+| `get_logger()`                         | `uutel.core.logging_config` | Get configured logger instance        |
 
----
+______________________________________________________________________
 
 ## Version Compatibility
 

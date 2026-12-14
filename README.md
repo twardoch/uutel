@@ -31,12 +31,12 @@ uutel diagnostics           # credential and tooling status per provider
 
 Each provider authenticates independently via its own CLI token or API key.
 
-| Provider | Install | Authenticate | Verify |
-|----------|---------|--------------|--------|
-| **Codex** (ChatGPT backend) | `npm install -g @openai/codex@latest` | `codex login` → writes `~/.codex/auth.json` | `codex --version` |
-| **Claude Code** (Anthropic) | `npm install -g @anthropic-ai/claude-code` | `claude login` → stores tokens under `~/.claude*/` | `claude --version` |
-| **Gemini CLI** (Google) | `npm install -g @google/gemini-cli` | `gemini login` (OAuth) or export `GOOGLE_API_KEY` | `gemini models list` |
-| **Cloud Code** (Google) | reuses Gemini credentials | `gemini login` or same API key env vars | ensure account has Cloud Code access |
+| Provider                    | Install                                    | Authenticate                                       | Verify                               |
+| --------------------------- | ------------------------------------------ | -------------------------------------------------- | ------------------------------------ |
+| **Codex** (ChatGPT backend) | `npm install -g @openai/codex@latest`      | `codex login` → writes `~/.codex/auth.json`        | `codex --version`                    |
+| **Claude Code** (Anthropic) | `npm install -g @anthropic-ai/claude-code` | `claude login` → stores tokens under `~/.claude*/` | `claude --version`                   |
+| **Gemini CLI** (Google)     | `npm install -g @google/gemini-cli`        | `gemini login` (OAuth) or export `GOOGLE_API_KEY`  | `gemini models list`                 |
+| **Cloud Code** (Google)     | reuses Gemini credentials                  | `gemini login` or same API key env vars            | ensure account has Cloud Code access |
 
 Alternative for Codex: export `OPENAI_API_KEY` to bypass CLI auth and use OpenAI Chat Completions directly.
 
@@ -87,12 +87,12 @@ response = create_tool_call_response("call_123", "get_weather", {"temp": "22°C"
 
 ## Providers
 
-| Class | Engine alias | Backend |
-|-------|-------------|---------|
-| `CodexUU` | `codex` | ChatGPT Codex API (`chatgpt.com/backend-api`) + fallback to OpenAI API key |
-| `ClaudeCodeUU` | `claude` | `@anthropic-ai/claude-code` JSONL stream |
-| `GeminiCLIUU` | `gemini` | Google Generative AI via API key or `gemini` CLI |
-| `CloudCodeUU` | `cloud` | Google Cloud Code endpoints with Gemini OAuth |
+| Class          | Engine alias | Backend                                                                    |
+| -------------- | ------------ | -------------------------------------------------------------------------- |
+| `CodexUU`      | `codex`      | ChatGPT Codex API (`chatgpt.com/backend-api`) + fallback to OpenAI API key |
+| `ClaudeCodeUU` | `claude`     | `@anthropic-ai/claude-code` JSONL stream                                   |
+| `GeminiCLIUU`  | `gemini`     | Google Generative AI via API key or `gemini` CLI                           |
+| `CloudCodeUU`  | `cloud`      | Google Cloud Code endpoints with Gemini OAuth                              |
 
 Engine aliases resolve through `validate_engine`; shorthand variants (`claude-code`, `gemini-cli`, `codex-large`, etc.) map to the canonical engine automatically.
 

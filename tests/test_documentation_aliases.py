@@ -78,8 +78,8 @@ def test_recorded_fixtures_engines_resolve_via_validate_engine() -> None:
         except ValueError as exc:  # pragma: no cover - error path captured in assertion
             failures.append(f"{alias}: {exc}")
 
-    assert not failures, (
-        "Recorded fixtures reference unknown engines:\n" + "\n".join(failures)
+    assert not failures, "Recorded fixtures reference unknown engines:\n" + "\n".join(
+        failures
     )
 
 

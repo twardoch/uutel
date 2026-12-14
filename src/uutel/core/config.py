@@ -78,7 +78,7 @@ def get_config_path() -> Path:
 def load_config() -> UUTELConfig:
     """Read ~/.uutel.toml and return a config object.
 
-    We tolerate a lot of nonsense here (booleans passed as strings, floats 
+    We tolerate a lot of nonsense here (booleans passed as strings, floats
     passed as ints, etc.) and try to coerce them into what the model expects.
     If the file is broken, we log a warning and return defaults.
     """
@@ -260,7 +260,7 @@ def validate_config(config: UUTELConfig) -> list[str]:
     """Check if the configuration makes sense before we hit the network.
 
     We catch bad engine names, negative token counts, and weird temperatures here.
-    
+
     Returns:
         A list of error strings. If it's empty, you're good to go.
     """

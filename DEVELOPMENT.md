@@ -306,11 +306,11 @@ test: add edge case tests for validation
 ### Pull Request Process
 
 1. Create feature branch from main
-2. Implement changes with tests
-3. Run full test suite: `hatch run test`
-4. Run quality checks: `hatch run check`
-5. Update documentation as needed
-6. Submit PR with clear description
+1. Implement changes with tests
+1. Run full test suite: `hatch run test`
+1. Run quality checks: `hatch run check`
+1. Update documentation as needed
+1. Submit PR with clear description
 
 ## Environment Variables
 
@@ -413,7 +413,7 @@ uvx safety check
 uvx detect-secrets scan
 ```
 
----
+______________________________________________________________________
 
 ## Quick Reference Card
 
